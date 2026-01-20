@@ -1,0 +1,203 @@
+@import '../variables';
+
+.btn-ae {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ae-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    gap: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    white-space: nowrap;
+
+    &:active {
+        transform: scale(0.96);
+    }
+
+    /* Sizes */
+    &.btn-ae-sm {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    &.btn-ae-md {
+        padding: 10px 20px;
+        font-size: 0.875rem;
+    }
+
+    &.btn-ae-lg {
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+
+    &.btn-ae-xl {
+        padding: 18px 36px;
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    &:not([class*="btn-ae-sm"]):not([class*="btn-ae-lg"]):not([class*="btn-ae-xl"]) {
+        padding: 10px 20px;
+        font-size: 0.875rem;
+    }
+
+    &.btn-pill-ae {
+        border-radius: var(--ae-radius-pill);
+    }
+
+    &.btn-square-ae {
+        border-radius: 4px;
+    }
+
+    /* Variants */
+    &.btn-ae-primary {
+        background: var(--ae-primary);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(94, 53, 177, 0.2);
+
+        &:hover {
+            background: var(--ae-primary-dark);
+            box-shadow: 0 6px 20px rgba(94, 53, 177, 0.3);
+        }
+    }
+
+    &.btn-ae-secondary {
+        background: var(--ae-secondary);
+        color: #fff;
+
+        &:hover {
+            background: var(--ae-secondary-dark);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-ae-outline {
+        background: transparent;
+        border-color: var(--ae-border);
+        color: var(--ae-text-main);
+
+        &:hover {
+            border-color: var(--ae-primary);
+            color: var(--ae-primary);
+            background: var(--ae-primary-light);
+        }
+    }
+
+    &.btn-ae-ghost {
+        background: transparent;
+        color: var(--ae-text-secondary);
+
+        &:hover {
+            background: var(--ae-primary-light);
+            color: var(--ae-primary);
+        }
+    }
+
+    &.btn-ae-glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--ae-text-main);
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    }
+
+    /* Semantic Variants */
+    &.btn-ae-success {
+        background: var(--ae-success);
+        color: #fff;
+
+        &:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-ae-error {
+        background: var(--ae-error);
+        color: #fff;
+
+        &:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-ae-warning {
+        background: var(--ae-warning);
+        color: #fff;
+
+        &:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+    }
+
+    &.btn-ae-info {
+        background: var(--ae-info);
+        color: #fff;
+
+        &:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+    }
+
+    /* Soft Variants */
+    &.btn-ae-soft-primary {
+        background: var(--ae-primary-light);
+        color: var(--ae-primary);
+
+        &:hover {
+            background: var(--ae-primary);
+            color: #fff;
+        }
+    }
+
+    &.btn-ae-soft-success {
+        background: var(--ae-success-light);
+        color: var(--ae-success);
+
+        &:hover {
+            background: var(--ae-success);
+            color: #fff;
+        }
+    }
+
+    &.btn-ae-soft-error {
+        background: var(--ae-error-light);
+        color: var(--ae-error);
+
+        &:hover {
+            background: var(--ae-error);
+            color: #fff;
+        }
+    }
+
+    &.btn-ae-soft-warning {
+        background: var(--ae-warning-light);
+        color: #f57c00; // Darker orange for contrast
+
+        &:hover {
+            background: var(--ae-warning);
+            color: #fff;
+        }
+    }
+
+    &.btn-ae-soft-info {
+        background: var(--ae-info-light);
+        color: var(--ae-info);
+
+        &:hover {
+            background: var(--ae-info);
+            color: #fff;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+@import '../variables';
+
+.toast-ae-container {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast-ae {
+    background: var(--ae-card-bg);
+    color: var(--ae-text-main);
+    padding: 16px 24px;
+    border-radius: var(--ae-radius);
+    box-shadow: var(--ae-shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    animation: ae-slide-up 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--ae-border);
+    border-left: 4px solid var(--ae-primary);
+
+    &.toast-ae-success {
+        border-left-color: var(--ae-success);
+    }
+
+    &.toast-ae-error {
+        border-left-color: var(--ae-error);
+    }
+
+    &.toast-ae-warning {
+        border-left-color: var(--ae-warning);
+    }
+}
+
+@keyframes ae-slide-up {
+    from {
+        transform: translateY(40px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}

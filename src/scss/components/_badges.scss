@@ -1,0 +1,46 @@
+@import '../variables';
+
+.badge-ae {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    &.badge-ae-primary {
+        background: var(--ae-primary-light);
+        color: var(--ae-primary);
+    }
+
+    &.badge-ae-success {
+        background: var(--ae-success-light);
+        color: var(--ae-success);
+    }
+
+    &.badge-ae-error {
+        background: var(--ae-error-light);
+        color: var(--ae-error);
+    }
+
+    &.badge-ae-warning {
+        background: var(--ae-warning-light);
+        color: #856404;
+    }
+
+    &.badge-ae-info {
+        background: var(--ae-info-light);
+        color: var(--ae-info);
+    }
+
+    &.badge-ae-pill {
+        border-radius: 50px;
+    }
+
+    &.badge-ae-outline {
+        background: transparent;
+        border: 1px solid var(--ae-border);
+    }
+}

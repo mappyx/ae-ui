@@ -1,0 +1,98 @@
+@import '../variables';
+
+.table-ae-container {
+    width: 100%;
+    border-radius: var(--ae-radius);
+    background: var(--ae-card-bg);
+    overflow-x: auto;
+    position: relative;
+    box-shadow: var(--ae-shadow-sm);
+    border: 1px solid var(--ae-border-light);
+}
+
+.table-ae {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--ae-text-main);
+
+    th {
+        background: rgba(246, 248, 252, 0.5);
+        padding: 16px 24px;
+        font-weight: 900;
+        color: var(--ae-text-main);
+        font-size: 0.8rem;
+        border-bottom: 2px solid var(--ae-primary-light);
+    }
+
+    td {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--ae-border-light);
+        transition: all 0.2s ease;
+    }
+
+    &.table-ae-striped tr:nth-child(even) td {
+        background: rgba(103, 58, 183, 0.03);
+    }
+
+    &.table-ae-hover tr:hover td {
+        background: rgba(103, 58, 183, 0.06);
+    }
+
+    &.table-ae-bordered {
+
+        td,
+        th {
+            border: 1px solid var(--ae-border-light);
+        }
+    }
+
+    &.table-ae-compact {
+
+        td,
+        th {
+            padding: 10px 16px;
+        }
+    }
+
+    &.table-ae-sticky thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* Cell Utilities */
+.cell-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid var(--ae-primary-light);
+        object-fit: cover;
+    }
+}
+
+.cell-status {
+    font-weight: 700;
+    font-size: 0.75rem;
+    border-radius: 20px;
+    padding: 4px 10px;
+    background: var(--ae-primary-light);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cell-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}

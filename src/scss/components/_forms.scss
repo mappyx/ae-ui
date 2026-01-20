@@ -1,0 +1,200 @@
+@import '../variables';
+
+/* Form Controls */
+.input-ae {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--ae-bg);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-sm);
+    color: var(--ae-text-main);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+        outline: none;
+        border-color: var(--ae-primary);
+        box-shadow: 0 0 0 3px var(--ae-primary-light);
+        background: #fff;
+    }
+}
+
+.textarea-ae {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.label-ae {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--ae-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Checkbox & Radio */
+.checkbox-ae,
+.radio-ae {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ae-text-main);
+    transition: all 0.2s;
+
+    input {
+        display: none;
+    }
+}
+
+.checkbox-ae-box,
+.radio-ae-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--ae-border);
+    border-radius: 4px;
+    background: var(--ae-card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+}
+
+.radio-ae-box {
+    border-radius: 50%;
+}
+
+.checkbox-ae:hover .checkbox-ae-box,
+.radio-ae:hover .radio-ae-box {
+    border-color: var(--ae-primary);
+}
+
+.checkbox-ae input:checked+.checkbox-ae-box {
+    background: var(--ae-primary);
+    border-color: var(--ae-primary);
+
+    &::after {
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) scale(1);
+        margin-top: -2px;
+    }
+}
+
+.radio-ae input:checked+.radio-ae-box {
+    border-color: var(--ae-primary);
+
+    &::after {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--ae-primary);
+        transform: scale(1);
+    }
+}
+
+.checkbox-ae-box::after {
+    transform: rotate(45deg) scale(0);
+}
+
+.radio-ae-box::after {
+    transform: scale(0);
+}
+
+/* Switch Modernized */
+.switch-ae {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+}
+
+.switch-slider-ae {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ae-border);
+    transition: .4s;
+    border-radius: 24px;
+
+    &::before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+}
+
+.switch-ae input:checked+.switch-slider-ae {
+    background-color: var(--ae-primary);
+
+    &::before {
+        transform: translateX(20px);
+    }
+}
+
+/* Input Groups */
+.input-ae-group {
+    display: flex;
+
+    .input-ae,
+    .btn-ae {
+        border-radius: 0;
+        margin: 0;
+
+        &:first-child {
+            border-radius: var(--ae-radius-sm) 0 0 var(--ae-radius-sm);
+        }
+
+        &:last-child {
+            border-radius: 0 var(--ae-radius-sm) var(--ae-radius-sm) 0;
+            border-left: none;
+        }
+    }
+
+    .input-ae-addon {
+        background: var(--ae-border-light);
+        padding: 0 16px;
+        border: 1px solid var(--ae-border);
+        border-right: none;
+        display: flex;
+        align-items: center;
+        border-radius: var(--ae-radius-sm) 0 0 var(--ae-radius-sm);
+        color: var(--ae-text-secondary);
+        font-weight: 700;
+    }
+}

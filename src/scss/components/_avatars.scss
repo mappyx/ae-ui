@@ -1,0 +1,38 @@
+@import '../variables';
+
+.avatar-ae {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ae-card-bg);
+    box-shadow: var(--ae-shadow-sm);
+
+    &.avatar-ae-sm {
+        width: 32px;
+        height: 32px;
+    }
+
+    &.avatar-ae-lg {
+        width: 64px;
+        height: 64px;
+    }
+
+    &.avatar-ae-xl {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+.avatar-ae-group {
+    display: flex;
+    align-items: center;
+
+    .avatar-ae {
+        margin-left: -12px;
+
+        &:first-child {
+            margin-left: 0;
+        }
+    }
+}

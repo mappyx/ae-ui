@@ -1,0 +1,30 @@
+@import '../variables';
+
+.segmented-ae {
+    display: inline-flex;
+    padding: 4px;
+    background: var(--ae-primary-light);
+    border-radius: var(--ae-radius-sm);
+    gap: 4px;
+}
+
+.segmented-ae-item {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ae-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+
+    &:hover {
+        color: var(--ae-primary);
+    }
+
+    &.active {
+        background: var(--ae-card-bg);
+        color: var(--ae-primary);
+        box-shadow: var(--ae-shadow-sm);
+    }
+}

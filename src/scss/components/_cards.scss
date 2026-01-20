@@ -1,0 +1,25 @@
+@import '../variables';
+
+.card-ae {
+    background: var(--ae-card-bg);
+    border-radius: var(--ae-radius);
+    padding: 24px;
+    border: 1px solid var(--ae-border);
+    box-shadow: var(--ae-shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+
+    &.card-ae-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--ae-shadow-hover);
+    }
+
+    &.card-ae-borderless {
+        border: none;
+        box-shadow: var(--ae-shadow);
+    }
+
+    &.card-ae-glow:hover {
+        box-shadow: 0 0 20px rgba(94, 53, 177, 0.2);
+    }
+}

@@ -1,0 +1,65 @@
+@import '../variables';
+
+.stepper-ae {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 18px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--ae-border);
+        z-index: 1;
+    }
+}
+
+.stepper-ae-item {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+
+    &.active .stepper-ae-circle {
+        border-color: var(--ae-primary);
+        color: var(--ae-primary);
+        box-shadow: 0 0 0 4px var(--ae-primary-light);
+    }
+
+    &.completed .stepper-ae-circle {
+        background: var(--ae-primary);
+        border-color: var(--ae-primary);
+        color: #fff;
+    }
+}
+
+.stepper-ae-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ae-card-bg);
+    border: 2px solid var(--ae-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--ae-text-secondary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stepper-ae-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ae-text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

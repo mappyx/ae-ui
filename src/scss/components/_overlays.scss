@@ -1,0 +1,211 @@
+@import '../variables';
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.modal-ae {
+    background: var(--ae-card-bg);
+    border-radius: var(--ae-radius-lg);
+    padding: 32px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--ae-shadow-md);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    .modal-overlay.active & {
+        transform: scale(1);
+    }
+
+    &.modal-ae-sm {
+        max-width: 400px;
+    }
+
+    &.modal-ae-lg {
+        max-width: 800px;
+    }
+
+    /* Blur Variant */
+    .modal-ae-blur & {
+        background: var(--ae-card-bg-glass);
+        backdrop-filter: blur(12px);
+    }
+}
+
+/* Drawers */
+.drawer-ae {
+    position: fixed;
+    top: 0;
+    width: 340px;
+    height: 100%;
+    background: var(--ae-card-bg);
+    z-index: 10000;
+    box-shadow: var(--ae-shadow-md);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    visibility: hidden;
+
+    &.active {
+        visibility: visible;
+    }
+
+    &.drawer-left {
+        left: 0;
+        transform: translateX(-100%);
+
+        &.active {
+            transform: translateX(0);
+        }
+    }
+
+    &.drawer-right {
+        right: 0;
+        transform: translateX(100%);
+
+        &.active {
+            transform: translateX(0);
+        }
+    }
+}
+
+.drawer-ae-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--ae-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.drawer-ae-content {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Popovers */
+.popover-ae {
+    position: absolute;
+    background: var(--ae-card-bg);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-sm);
+    box-shadow: var(--ae-shadow-md);
+    z-index: 2000;
+    padding: 16px;
+    min-width: 240px;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: var(--ae-card-bg);
+        border-left: 1px solid var(--ae-border);
+        border-top: 1px solid var(--ae-border);
+    }
+
+    &.popover-top::before {
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%) rotate(225deg);
+    }
+
+    &.popover-bottom::before {
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+    }
+}
+
+/* Dropdowns */
+.dropdown-ae {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-ae-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    min-width: 200px;
+    padding: 8px 0;
+    margin-top: 8px;
+    background: var(--ae-card-bg);
+    border: 1px solid var(--ae-border);
+    border-radius: var(--ae-radius-sm);
+    box-shadow: var(--ae-shadow-md);
+    animation: ae-slide-up 0.2s ease;
+
+    .dropdown-ae.active & {
+        display: block;
+    }
+}
+
+.dropdown-item-ae {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    color: var(--ae-text-main);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--ae-primary-light);
+        color: var(--ae-primary);
+    }
+
+    i {
+        opacity: 0.7;
+        font-size: 1.1em;
+    }
+}
+
+.dropdown-divider-ae {
+    height: 1px;
+    background: var(--ae-border);
+    margin: 8px 0;
+}
+
+/* Backdrop Utilities */
+.backdrop-blur-ae {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}

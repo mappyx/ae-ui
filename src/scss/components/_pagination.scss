@@ -1,0 +1,44 @@
+@import '../variables';
+
+.pagination-ae {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+}
+
+.pagination-ae-item {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ae-radius-sm);
+    border: 1px solid var(--ae-border);
+    background: var(--ae-card-bg);
+    color: var(--ae-text-main);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    text-decoration: none;
+
+    &:hover:not(.disabled) {
+        border-color: var(--ae-primary);
+        color: var(--ae-primary);
+        background: var(--ae-primary-light);
+    }
+
+    &.active {
+        background: var(--ae-primary);
+        color: #fff;
+        border-color: var(--ae-primary);
+    }
+
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background: var(--ae-bg);
+    }
+}
