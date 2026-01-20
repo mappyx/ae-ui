@@ -1,6 +1,6 @@
 # AE UI v1.0.0 — The Aesthetic Framework
 
-La librería de interfaces más premium para desarrolladores visionarios. Diseñada para ofrecer una experiencia visual state-of-the-art con un enfoque en la elegancia, el rendimiento y la interactividad inteligente.
+Un framework ligero y moderno de componentes UI desarrollado con SCSS y Vanilla JS. Enfocado en diseño minimalista, micro-interacciones fluidas y una integración sin fricciones para proyectos web modernos.
 
 ## 🚀 Instalación y Uso Rápido
 

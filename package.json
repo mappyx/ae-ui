@@ -1,7 +1,7 @@
 {
   "name": "aesthetic-ui",
   "version": "1.0.0",
-  "description": "La librería más premium para desarrolladores visionarios. Trae interactividad inteligente y utilidades de carga modernas.",
+  "description": "Framework ligero y moderno de componentes UI basado en SCSS y Vanilla JS enfocada en micro-interacciones.",
   "main": "dist/ae.umd.js",
   "module": "dist/ae.es.js",
   "files": [
